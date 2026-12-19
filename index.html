@@ -1,1 +1,61 @@
-
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#111827">
+<title>P-AP | Winter Party Access Manager</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1020;--panel:#151d30;--panel2:#1d2940;--line:#34415b;--muted:#aab5c8;--white:#f7f9fc;--blue:#9ecbff;--green:#75d6a4;--red:#ff9292;--gold:#e8d49b}*{box-sizing:border-box}body{margin:0;background:linear-gradient(160deg,#0b1020,#111a2d 55%,#0b1020);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--white);padding:18px 14px 40px}.wrap{max-width:760px;margin:auto}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:4px 0 18px}.brand{font-size:12px;letter-spacing:.18em;color:var(--blue);font-weight:800}.event{font-size:23px;font-weight:800;margin-top:4px}.sub{font-size:12px;color:var(--muted)}.pill{border:1px solid #44624f;color:var(--green);padding:7px 10px;border-radius:99px;font-size:11px;white-space:nowrap}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.panel,.stat,.access{background:rgba(21,29,48,.96);border:1px solid var(--line);border-radius:17px;padding:15px}.stat small,.muted{color:var(--muted)}.stat strong{display:block;font-size:27px;margin-top:5px;font-variant-numeric:tabular-nums}.section{font-size:14px;font-weight:800;margin:22px 2px 10px}.access{margin-bottom:10px}.accesshead{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}.access h3{font-size:15px;margin:0 0 4px}.access p{font-size:12px;color:var(--muted);margin:0}.count{font-size:30px;font-weight:800;font-variant-numeric:tabular-nums}.controls{display:flex;justify-content:flex-end;align-items:center;gap:9px;margin-top:12px}.btn{border:1px solid var(--line);border-radius:12px;padding:11px 14px;background:var(--panel2);color:var(--white);font-weight:750;font-size:14px;cursor:pointer}.btn:active{transform:scale(.98)}.btn.plus{background:#dcecff;color:#102039;border-color:#dcecff;min-width:100px}.btn.minus{min-width:48px}.btn:disabled{opacity:.35;cursor:not-allowed}.tag{font-size:10px;padding:5px 8px;border-radius:99px;background:#24334a;color:var(--blue)}.tag.free{color:var(--gold)}.money{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid #2c3850;font-size:13px}.money:last-child{border:0}.money b{font-variant-numeric:tabular-nums}.profit{background:#102b26;border:1px solid #27634d;border-radius:14px;padding:15px;margin-top:12px}.profit small{color:#b6dcca}.profit strong{display:block;font-size:29px;margin-top:5px}.actions{display:flex;flex-wrap:wrap;gap:8px}.actions .btn{flex:1}.notice{font-size:12px;color:var(--muted);line-height:1.5}.log{max-height:230px;overflow:auto;font-size:12px}.logrow{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid #2b3850}.danger{border-color:#784747;color:#ffb1b1}.blue{color:var(--blue)}input{background:#0d1526;color:white;border:1px solid var(--line);border-radius:9px;padding:8px;width:86px;font-size:16px}footer{text-align:center;color:#7f8da5;font-size:11px;margin-top:25px}@media(min-width:600px){body{padding:28px}.event{font-size:28px}}
+</style>
+</head>
+<body><main class="wrap">
+<header class="top"><div><div class="brand">P-AP · EVENT OPERATIONS</div><div class="event">WINTER PARTY</div><div class="sub">RING NIGHTCLUB · CONTROL DE ACCESOS</div></div><div class="pill">● MODO LOCAL</div></header>
+<div class="grid">
+ <div class="stat"><small>ACCESOS REGISTRADOS</small><strong id="total">0</strong></div>
+ <div class="stat"><small>COVERS PAGADOS</small><strong id="paidtotal">0</strong></div>
+ <div class="stat"><small>INGRESO BRUTO</small><strong id="gross">$0</strong></div>
+ <div class="stat"><small>INGRESO P-AP (70%)</small><strong id="net">$0</strong></div>
+</div>
+<div class="section">REGISTRO DE ENTRADAS</div>
+<div class="access"><div class="accesshead"><div><h3>01 · Cover pagado</h3><p>Entrada general · $200</p></div><span class="tag">PAGADO</span></div><div class="controls"><span class="count" id="c1">0</span><button class="btn minus" onclick="change('cover',-1)">−</button><button class="btn plus" onclick="change('cover',1)">＋  SUMAR</button></div></div>
+<div class="access"><div class="accesshead"><div><h3>02 · Cortesía general</h3><p>Invitado gratis · fuera de la mesa</p></div><span class="tag free">CORTESÍA</span></div><div class="controls"><span class="count" id="c2">0</span><button class="btn minus" onclick="change('courtesy',-1)">−</button><button class="btn plus" onclick="change('courtesy',1)">＋  SUMAR</button></div></div>
+<div class="access"><div class="accesshead"><div><h3>03 · Cortesía de mesa</h3><p>Invitado gratis · asignado a la mesa</p></div><span class="tag free">CORTESÍA</span></div><div class="controls"><span class="count" id="c3">0</span><button class="btn minus" onclick="change('tableFree',-1)">−</button><button class="btn plus" onclick="change('tableFree',1)">＋  SUMAR</button></div></div>
+<div class="access"><div class="accesshead"><div><h3>04 · Acceso de mesa pagado</h3><p>Invitado de mesa · $200</p></div><span class="tag">PAGADO</span></div><div class="controls"><span class="count" id="c4">0</span><button class="btn minus" onclick="change('tablePaid',-1)">−</button><button class="btn plus" onclick="change('tablePaid',1)">＋  SUMAR</button></div></div>
+<div class="section">CORTE FINANCIERO</div><div class="panel">
+ <div class="money"><span>Cover pagado + mesa pagada</span><b id="paidline">0</b></div>
+ <div class="money"><span>Venta bruta ($200 c/u)</span><b id="grossline">$0</b></div>
+ <div class="money"><span>Comisión Ring (30%)</span><b id="fee" style="color:#ffaaaa">−$0</b></div>
+ <div class="money"><span>Ingreso neto P-AP</span><b id="netline">$0</b></div>
+ <div class="money"><span>Deuda de producción</span><b>$3,500</b></div>
+ <div class="profit"><small>SALDO DESPUÉS DE DEVOLVER LOS $3,500</small><strong id="profit">$−3,500</strong><small id="profitnote">Falta recuperar la inversión.</small></div>
+ <p class="notice" style="margin-bottom:0">Las cortesías no generan ingreso. El límite de 10 cortesías se comparte entre cortesía general y cortesía de mesa.</p>
+</div>
+<div class="section">RESPALDO Y CIERRE</div><div class="panel">
+ <div class="actions"><button class="btn" onclick="backup()">↓ Descargar respaldo</button><button class="btn" onclick="csv()">↓ Exportar registro CSV</button></div>
+ <p class="notice">El respaldo guarda los contadores y el historial. Descárgalo al iniciar, durante la noche y al cerrar. El CSV sirve para revisar cada movimiento en una hoja de cálculo.</p>
+ <div class="actions"><button class="btn" onclick="restorePicker.click()">↑ Restaurar respaldo</button><input id="restorePicker" type="file" accept="application/json" hidden onchange="restore(event)"></div>
+ <div class="section" style="margin:18px 0 8px">ÚLTIMOS MOVIMIENTOS</div><div class="log" id="log"><div class="muted">Todavía no hay movimientos.</div></div>
+ <div class="actions" style="margin-top:14px"><button class="btn danger" onclick="resetAll()">Reiniciar evento</button></div>
+ <p class="notice">Reiniciar borra el registro de este dispositivo. Haz primero un respaldo. Para corregir un error, usa el botón − de la categoría correspondiente.</p>
+</div>
+<footer>Los datos se guardan en este navegador y dispositivo. No se envían a Ring ni a ningún servidor.</footer>
+</main>
+<script>
+const KEY='pap_winter_party_access_v1';
+const labels={cover:'Cover pagado',courtesy:'Cortesía general',tableFree:'Cortesía de mesa',tablePaid:'Acceso de mesa pagado'};
+let state={cover:0,courtesy:0,tableFree:0,tablePaid:0,log:[]};
+function load(){try{const x=JSON.parse(localStorage.getItem(KEY));if(x&&typeof x==='object')state={...state,...x};}catch(e){} render();}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){alert('No se pudo guardar en este navegador. Descarga un respaldo para no perder el registro.');}}
+function money(n){return '$'+Math.round(n).toLocaleString('es-MX');}
+function change(k,delta){if(!Object.prototype.hasOwnProperty.call(labels,k))return;if(delta>0&&k==='courtesy'&&state.courtesy+state.tableFree>=10){alert('Ya registraste las 10 cortesías disponibles.');return;}if(delta>0&&k==='tableFree'&&state.courtesy+state.tableFree>=10){alert('Ya registraste las 10 cortesías disponibles.');return;}if(state[k]+delta<0)return;state[k]+=delta;state.log.unshift({time:new Date().toISOString(),category:labels[k],change:delta,counts:{...state}});save();render();}
+function render(){const paid=state.cover+state.tablePaid,total=paid+state.courtesy+state.tableFree;const gross=paid*200,fee=gross*.3,net=gross-fee,profit=net-3500;document.getElementById('total').textContent=total;document.getElementById('paidtotal').textContent=paid;document.getElementById('gross').textContent=money(gross);document.getElementById('net').textContent=money(net);[['c1','cover'],['c2','courtesy'],['c3','tableFree'],['c4','tablePaid']].forEach(([id,k])=>document.getElementById(id).textContent=state[k]);document.getElementById('paidline').textContent=paid;document.getElementById('grossline').textContent=money(gross);document.getElementById('fee').textContent='−'+money(fee);document.getElementById('netline').textContent=money(net);document.getElementById('profit').textContent=(profit<0?'−':'')+money(Math.abs(profit));document.getElementById('profit').style.color=profit>=0?'#75d6a4':'#ffaaaa';document.getElementById('profitnote').textContent=profit>=0?'Deuda cubierta; saldo restante para P-AP.':'Falta recuperar la inversión.';const log=document.getElementById('log');log.innerHTML='';if(!state.log.length){log.innerHTML='<div class="muted">Todavía no hay movimientos.</div>';return;}state.log.slice(0,80).forEach(item=>{const d=document.createElement('div');d.className='logrow';const date=new Date(item.time);d.innerHTML='<span>'+ (item.change>0?'＋':'−')+' '+escapeHtml(item.category)+'</span><span class="muted">'+date.toLocaleTimeString('es-MX',{hour:'2-digit',minute:'2-digit',second:'2-digit'})+'</span>';log.appendChild(d);});}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function download(name,content,type){const blob=new Blob([content],{type});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);}
+function backup(){download('PAP_WinterParty_respaldo_'+new Date().toISOString().slice(0,10)+'.json',JSON.stringify({app:'P-AP Winter Party Access Manager',version:1,exportedAt:new Date().toISOString(),state},null,2),'application/json');}
+function csv(){const rows=[['Fecha y hora','Movimiento','Categoría','Cover pagado','Cortesía general','Cortesía mesa','Mesa pagada']];[...state.log].reverse().forEach(x=>{const c=x.counts||{};rows.push([x.time,x.change>0?'Entrada':'Corrección',x.category,c.cover??'',c.courtesy??'',c.tableFree??'',c.tablePaid??'']);});const csvText='\uFEFF'+rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\r\n');download('PAP_WinterParty_movimientos.csv',csvText,'text/csv;charset=utf-8');}
+function restore(e){const f=e.target.files[0];if(!f)return;const reader=new FileReader();reader.onload=()=>{try{const obj=JSON.parse(reader.result);const s=obj.state||obj;if(!['cover','courtesy','tableFree','tablePaid'].every(k=>Number.isInteger(s[k])&&s[k]>=0))throw new Error();if(s.courtesy+s.tableFree>10)throw new Error();if(!confirm('¿Restaurar este respaldo? Reemplazará los datos actuales de este dispositivo.'))return;state={cover:s.cover,courtesy:s.courtesy,tableFree:s.tableFree,tablePaid:s.tablePaid,log:Array.isArray(s.log)?s.log:[]};save();render();alert('Respaldo restaurado.');}catch(err){alert('El archivo no parece ser un respaldo válido de P-AP.');}e.target.value='';};reader.readAsText(f);}
+function resetAll(){if(!confirm('¿Seguro que quieres reiniciar todos los contadores y movimientos?'))return;if(!confirm('Última confirmación: esta acción no se puede deshacer sin un respaldo. ¿Reiniciar?'))return;state={cover:0,courtesy:0,tableFree:0,tablePaid:0,log:[]};save();render();}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)save();});
+window.addEventListener('pagehide',save);
+window.addEventListener('beforeunload',save);
+load();
+</script></body></html>
